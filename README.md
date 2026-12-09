@@ -1,10 +1,17 @@
 # Car TV Player help & legal
 
-Help center, FAQ, Privacy Policy and Terms of Use for the Car TV Player: IPTV Video Pro iOS app. Static HTML + one stylesheet, ready for GitHub Pages.
+Help center, FAQ, Privacy Policy and Terms of Use for the Car TV Player: IPTV Video Pro iOS app, hosted with GitHub Pages.
 
-Design: the app's OLED system (black canvas, #141416 surfaces, #242428 borders, #FF9900 brand, Figtree). Layout follows the TV Cast help site.
+- https://dohiep990507.github.io/cartv-legal/
+- https://dohiep990507.github.io/cartv-legal/faq.html: Settings → FAQ (`AppEnvironmentValues.faqURL`)
+- https://dohiep990507.github.io/cartv-legal/privacy.html: Settings → Privacy policy (`privacyURL`)
+- https://dohiep990507.github.io/cartv-legal/terms.html: every Terms of Use link (`AppLinks.terms`)
 
-- index.html: help hub
-- faq.html
-- privacy.html
-- terms.html
+## Editing
+
+The pages are generated: edit the text in `build.py`, then run `python3 build.py` and commit. Styles live in `style.css`.
+
+- Each page stands alone (no page tabs), because the app opens one page at a time in its in-app browser.
+- Design: the app's OLED system (black canvas, #141416 surfaces, #242428 borders, #FF9900 brand, Figtree). Layout follows the TV Cast help site.
+- Figtree is self-hosted (`fonts/figtree-latin.woff2`, SIL OFL) and preloaded. Don't go back to a Google Fonts `@import`: it chains two extra domains before the first paint.
+- The DMCA contact must match the bundled `terms-of-use.html` in the app.
