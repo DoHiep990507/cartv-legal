@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap");
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/figtree-latin.woff2") format("woff2");
+}
 
 :root {
   --bg-top: #0A0A0C;
