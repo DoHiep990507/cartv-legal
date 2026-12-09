@@ -131,19 +131,19 @@ groups=[
 ('about','About Car TV Player',[
  q('info','What is Car TV Player?','<p>Car TV Player is a media player for iPhone and CarPlay. You add your own playlist (an <strong>M3U link</strong> or an <strong>Xtream</strong> login from your provider), then watch its channels on your iPhone or on your car’s CarPlay screen while you’re parked.</p>'),
  q('alert','Does the app come with channels?','<p>No. Car TV Player doesn’t provide, host or sell any channels or streams. Everything you watch comes from the playlists you add. Only add playlists you own or have permission to use. See our <a href="terms.html">Terms of Use</a>.</p>'),
- q('shield','Is my data safe?','<p>Yes. There are no accounts and no ads. Your playlists and login details stay on your iPhone, and the app connects straight to the servers in your playlist. Read the <a href="privacy.html">Privacy Policy</a> for details.</p>'),
+ q('shield','Is my data safe?','<p>Yes. Your playlists and logins stay on your iPhone and go only to the server they point to. We don’t collect any personal data. Read the <a href="privacy.html">Privacy Policy</a> for details.</p>'),
 ]),
 ('playlists','Adding playlists',[
- q('link','How do I add an M3U playlist?','<ol class="steps"><li>On Home, tap <strong>Import Playlist</strong>.</li><li>Choose <strong>M3U link</strong> and paste the playlist URL from your provider.</li><li>Optionally give it a name, then tap <strong>Add playlist</strong>. You’ll see the progress on the CarPlay preview at the top.</li></ol>',True),
+ q('link','How do I add an M3U playlist?','<ol class="steps"><li>On Home, tap <strong>Import Playlist</strong>.</li><li>Choose <strong>M3U link</strong> and paste the playlist URL from your provider.</li><li>Optionally give it a name, then tap <strong>Add playlist</strong> and wait for the channels to load.</li></ol>',True),
  q('server','How do I add an Xtream account?','<ol class="steps"><li>Tap <strong>Import Playlist</strong>, then choose <strong>Xtream</strong>.</li><li>Enter the server URL (for example <code>http://example.com:8000</code>), your username and your password.</li><li>Tap <strong>Add playlist</strong>.</li></ol><p>All three details come from your provider. We can’t look them up or reset them for you.</p>'),
  q('search','Where do I find my playlist link?','<p>Your playlist link or Xtream login is sent by the service you subscribed to, usually by email or in your account on their website. <strong>Find URL</strong> on the Add playlist screen opens a Google search to help you look. We don’t provide, check or recommend any of the results: only use a playlist you have the right to watch.</p>'),
  q('alert','My link doesn’t work. What should I check?','<ul class="bullet-list"><li>Copy the whole link again. It should start with <code>http://</code> or <code>https://</code>.</li><li>Open the link in Safari: if it doesn’t load there, the server is down or the link has expired. Contact your provider.</li><li>For Xtream, check the server address, including the port, and your username and password.</li><li>Large playlists can take a little while to load. Keep the app open until it finishes.</li></ul>'),
- q('list','Can I add more than one playlist?','<p>Yes. Add as many as you like, then switch between them on Home. To rename or delete a playlist, open <strong>Manage your playlists</strong>. Deleting a playlist removes it and its channels from your iPhone.</p>'),
+ q('list','Can I add more than one playlist?','<p>Yes. To rename or delete a playlist, open <strong>Manage your playlists</strong>. Deleting a playlist removes it and its channels from your iPhone.</p>'),
 ]),
 ('carplay','Watching on CarPlay',[
  q('car','How do I watch on my car screen?','<ol class="steps"><li>Plug in your iPhone or connect to CarPlay wirelessly.</li><li>Open Car TV Player on your car’s CarPlay display.</li><li>Pick a channel on your iPhone or in the car and start watching.</li></ol>'),
- q('pause','Why does the video stop when the car moves?','<p>For your safety, video on the car screen is only available while you’re parked. As soon as the car starts moving, the picture is hidden and a reminder appears. It comes back when you stop.</p>'),
- q('pin','Why does the app ask for my location?','<p>The app uses your location only to tell whether the car is moving, so it can hide video while you drive. Your location is used on your iPhone and is never stored or sent to us.</p>'),
+ q('pause','Why does the video stop when the car moves?','<p>For your safety, video on the car screen is only shown while you’re parked. Above 20 km/h the picture is hidden and a reminder appears. It comes back once the car stays below 10 km/h for 5 seconds.</p>'),
+ q('pin','Why does the app ask for my location?','<p>Only to know the car’s speed, so it can hide video while you drive. Your location stays on your iPhone and is never stored or sent. If you turn Location off, video on the car screen stays hidden.</p>'),
  q('phone','Can I watch on my iPhone instead?','<p>Yes. Any channel plays on your iPhone, in portrait or full screen. Please don’t watch while you’re driving.</p>'),
 ]),
 ('playback','Playback',[
@@ -151,10 +151,12 @@ groups=[
  q('wifi','The video keeps buffering.','<p>Streams need a steady connection. Move to a spot with better signal, close apps that use a lot of data, or try the channel again later. Some providers limit how many devices can watch at the same time.</p>'),
 ]),
 ('privacy','Privacy & support',[
- q('lock','Do you see my playlists or passwords?','<p>No. Playlist links and Xtream login details are stored only on your iPhone. They are sent only to the server they belong to, when the app loads your channels.</p>'),
- q('trash','How do I delete my data?','<p>Delete a playlist in <strong>Manage your playlists</strong>, or delete the app to remove everything it stored on your iPhone.</p>'),
- q('mail','How do I contact you?','<p>Open <strong>Settings → Contact Support</strong> in the app, or email <a href="mailto:'+MAIL+'">'+MAIL+'</a>. We can’t help with your provider’s account, channels or billing.</p>'),
-]),
+ q('lock','Do you see my playlists or passwords?','<p>No. Playlist links and Xtream logins are kept on your iPhone. The app only sends them to the server they belong to, at the moment it loads your channels.</p>'),
+ q('info','Do you collect any of my data?','<p>No. There are no accounts, analytics, ads or tracking. Everything the app saves stays on your iPhone. See the <a href="privacy.html">Privacy Policy</a>.</p>'),
+ q('trash','How do I delete my data?','<p>Remove a playlist in <strong>Manage your playlists</strong>, or delete the app to clear everything it saved. We hold nothing else about you.</p>'),
+
+ q('mail','How do I contact you?','<p>Open <strong>Settings → Contact Support</strong> in the app, or write to <a href="mailto:'+MAIL+'">'+MAIL+'</a>. Questions about a provider’s account, channels or billing need to go to that provider.</p>'),
+])
 ]
 n=len(groups)
 toc=''.join(f'<a class="toc-link" href="#{gid}"><span>{gt}</span><span>{i+1:02d}</span></a>' for i,(gid,gt,_) in enumerate(groups))
@@ -210,37 +212,34 @@ def legal(fname,meta,title,intro,summary_title,bullets,items,ctext,desc):
 
 {contact(ctext)}''')
 
-legal('privacy.html','Legal · 02','Privacy Policy',f'{APP} plays the playlists you add, on your iPhone and your car screen. We keep your data on your device.','The short version',[
- 'There are no accounts, and we don’t collect your name, email or contact details.',
- 'Your playlists and login details are <strong>stored only on your iPhone</strong>.',
- 'Your location is used <strong>only on your iPhone</strong>, to hide video while the car is moving.',
- 'There are <strong>no ads and no tracking</strong>, and we don’t sell or share your data.',
+legal('privacy.html','Legal · 02','Privacy Policy',f'What {APP} does with your information.','The short version',[
+ 'We don’t collect personal data: no accounts, analytics, ads or tracking.',
+ 'Your playlists and logins are <strong>saved on your iPhone</strong>.',
+ 'Location is used <strong>only on your iPhone</strong>, to hide video while the car moves.',
 ],[
- ('Information the app uses','<p><strong>Playlists you add.</strong> The M3U links, Xtream server addresses, usernames and passwords you enter, the names you give your playlists and the channel lists they load are saved on your iPhone so you can watch them again. They are sent only to the server they belong to, when the app loads your channels or plays a stream.</p><p><strong>Location.</strong> With your permission, the app reads your location while it’s open, only to know whether the car is moving. It uses this on your device to hide video while you drive, and does not store it or send it to us.</p><p><strong>App settings.</strong> Choices such as the playlist you last selected and your answers during setup are stored only on your iPhone.</p>'),
- ('Information we do not collect','<p>We don’t collect personal information, contacts, advertising identifiers or browsing history, and we don’t build a profile about you. We don’t sell or share data with advertisers or data brokers.</p>'),
- ('Streams and providers','<p>When you watch a channel, your iPhone connects directly to the server in your playlist. That provider can see your IP address and what you request, under their own privacy policy. We have no relationship with, and no control over, any playlist provider.</p>'),
- ('CarPlay','<p>When your iPhone is connected to CarPlay, the app shows your channels and video on the car’s display. The app doesn’t read or store information from your car, apart from whether it is moving, as described above.</p>'),
- ('Contacting support',f'<p>If you contact us from the app, your email app opens with a message you can review before sending. We use what you send only to answer you and fix the issue, and we delete it when it’s no longer needed. You can also write to <a href="mailto:{MAIL}">{MAIL}</a>.</p>'),
- ('Children','<p>The app is not directed to children under 13 and does not knowingly collect personal information from anyone.</p>'),
- ('Your choices','<p>You can turn off Location access at any time in iPhone Settings → Privacy &amp; Security → Location Services. Video on the car screen then stays hidden, because the app can’t tell that you’re parked. Delete a playlist to remove it from your iPhone, or delete the app to remove everything it stored.</p>'),
- ('Changes','<p>If we change this policy, we’ll update this page and the effective date above.</p>'),
-],'Questions about privacy or permissions? Send us an email and we’ll get back to you.','How Car TV Player handles your playlists, location and other data.')
+ ('What the app saves on your iPhone','<p>The M3U links, Xtream server addresses, usernames and passwords you enter, your playlist names and the channel lists they load are saved in a database on your device so you can watch again. A few settings, such as the category you last picked and your answers during setup, are saved there too.</p><p>None of this is sent to us.</p>'),
+ ('Connecting to your playlists','<p>To check an Xtream login, load channels or play a stream, your iPhone connects straight to the server in your playlist. That provider can see your IP address and what you request, under its own privacy policy. We have no link to, or control over, any provider.</p>'),
+ ('Location','<p>With your permission, the app reads the car’s speed from your location while it is open. Above 20 km/h, video on the car screen is hidden; it comes back once the car stays below 10 km/h for 5 seconds. This happens on your iPhone, and your location is not stored or sent anywhere.</p>'),
+ ('Contacting support',f'<p>Contact Support opens your email app with a message you review before sending. It includes the app version and your iOS version. We use what you send only to reply to you. Our address is <a href="mailto:{MAIL}">{MAIL}</a>.</p>'),
+ ('This website','<p>These pages set no cookies and run no analytics. They are hosted on GitHub Pages, which may keep standard server logs, such as IP addresses, under GitHub’s privacy statement.</p>'),
+ ('Your choices','<p>You can turn off Location in iPhone Settings → Privacy &amp; Security at any time. Video on the car screen then stays hidden, because the app can’t tell whether the car is moving. Delete a playlist in Manage your playlists, or delete the app to remove everything it saved.</p>'),
+ ('Changes','<p>If this policy changes, we’ll update this page and the effective date above.</p>'),
+],'Questions about privacy or permissions? Email us and we’ll get back to you.','What Car TV Player does with your information.')
 
-legal('terms.html','Legal · 03','Terms of Use',f'Thank you for choosing {FULL}. The app plays M3U, Xtream and personal playlists that you add. Please read these terms before using it.','The short version',[
+legal('terms.html','Legal · 03','Terms of Use',f'Thank you for choosing {FULL}. The app plays M3U and Xtream playlists that you add. Please read these terms before using it.','The short version',[
  f'{APP} is a <strong>media player only</strong>. It doesn’t host or provide any content.',
  'You are <strong>solely responsible</strong> for the playlists and streams you add.',
- 'Only add content you have the legal right to access in your country.',
- 'Video on the car screen is for use <strong>while parked</strong> only.',
+ 'Video on the car screen is for use <strong>while parked</strong>.',
 ],[
  ('Acceptance of terms',f'<p>By downloading or using {FULL} (the “app”), you agree to these terms. If you do not agree, do not use the app.</p>'),
- ('What this app is','<p>The app is a media player only. It does not host, store, distribute or transmit any audio or visual content. All playlists and streams are supplied by you through third‑party URLs in M3U, Xtream or personal file formats. The app works solely as a playback tool.</p><p>The app has no affiliation with any third‑party content provider, IPTV service or streaming platform, and accepts no responsibility for the legality, availability or accuracy of any content you access through your playlists.</p>'),
- ('Your responsibilities','<p>By using the app, you agree that:</p><ul class="bullet-list"><li>You are solely responsible for the playlists and stream URLs you import.</li><li>You will only import content you have the legal right to access.</li><li>You will make sure the content you access is legal in your country or region.</li><li>You have the right or permission to stream any content you access through the app.</li><li>You will not use the app to access, distribute or reproduce content that infringes copyright or other intellectual property rights.</li><li>You will not reverse‑engineer, copy, modify or create derivative versions of the app or its source code.</li><li>Any consequences of accessing content that infringes copyright or intellectual property rights are your sole responsibility.</li></ul>'),
- ('Driving safety','<p>Video on the car screen is meant for use only while the vehicle is parked, and the app hides it when the car is moving. Never watch video or operate the app in a way that distracts you while driving. Always follow traffic laws and pay attention to the road.</p>'),
- ('Disclaimer','<ul class="bullet-list"><li>The app does not offer, promote or associate with any third‑party content provider in any way.</li><li>You are responsible for supplying your own content.</li><li>We firmly disapprove of streaming, recording or redistributing copyrighted content without permission from the rights holder.</li><li>The app accepts no liability for any claim, loss or damage, direct or indirect, arising from third‑party content accessed through it.</li></ul>'),
- ('Copyright &amp; IP concerns',f'<p>We respect intellectual property rights. If you are a rights holder and believe content accessible through a user‑configured stream infringes your copyright, contact the stream provider directly: the app does not control or host that content.</p><p>For DMCA notices or IP‑related inquiries, contact <a href="mailto:{MAIL}">{MAIL}</a>. We will respond within 5 business days.</p>'),
- ('App updates and termination','<p>The app may be updated or discontinued at any time without notice. If the app is discontinued, your right to use it ends immediately and you should delete it from your device.</p>'),
- ('Changes to these terms','<p>These terms may be updated from time to time. Changes take effect when posted. Continuing to use the app after changes are posted means you accept the updated terms.</p><p>By downloading or continuing to use the app, you confirm that you have read and accepted these terms and agree to use it in compliance with all applicable laws.</p>'),
-],'Questions about these terms? Send us an email and we’ll get back to you.','Terms of use for Car TV Player: a media player for your own playlists.')
+ ('What this app is','<p>The app is a media player only. It does not host, store, distribute or transmit any audio or video content. All playlists and streams come from you, through third‑party M3U links or Xtream logins. The app has no affiliation with any content provider, IPTV service or streaming platform, and accepts no responsibility for the legality, availability or accuracy of the content you access with it.</p>'),
+ ('Your responsibilities','<ul class="bullet-list"><li>You are solely responsible for the playlists and stream URLs you import.</li><li>Only import content you have the legal right to access in your country or region.</li><li>Do not use the app to access, distribute or reproduce content that infringes copyright or other intellectual property rights.</li><li>Do not reverse‑engineer, copy, modify or create derivative versions of the app.</li><li>Any consequences of accessing infringing content are your sole responsibility.</li></ul>'),
+ ('Driving safety','<p>The app hides video on the car screen while the car is moving and shows a reminder. Never watch video or use the app in a way that distracts you while driving. Always follow traffic laws and keep your attention on the road.</p>'),
+ ('Disclaimer','<ul class="bullet-list"><li>The app does not offer, promote or associate with any third‑party content provider.</li><li>We firmly disapprove of streaming, recording or redistributing copyrighted content without the rights holder’s permission.</li><li>The app accepts no liability for any claim, loss or damage, direct or indirect, arising from third‑party content accessed through it.</li></ul>'),
+ ('Copyright &amp; IP concerns',f'<p>If you are a rights holder and believe content reachable through a user’s stream infringes your copyright, contact the stream provider directly: the app does not control or host that content. For copyright notices or IP inquiries, contact <a href="mailto:{MAIL}">{MAIL}</a>. We will respond within 5 business days.</p>'),
+ ('App updates and termination','<p>The app may be updated or discontinued at any time without notice. If it is discontinued, your right to use it ends and you should delete it from your device.</p>'),
+ ('Changes to these terms','<p>These terms may be updated from time to time. Changes take effect when posted, and continuing to use the app afterwards means you accept them.</p>'),
+],'Questions about these terms? Email us and we’ll get back to you.','Terms of use for Car TV Player, a media player for your own playlists.')
 
 open(os.path.join(OUT,'README.md'),'w').write(f'''# {APP} help & legal
 
