@@ -3,7 +3,6 @@ OUT=os.path.dirname(os.path.abspath(__file__))
 APP='Car TV Player'
 FULL='Car TV Player: IPTV Video Pro'
 MAIL='hiepzxc16@gmail.com'
-LOGO='<svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M10.5 7.8v4.4l3.7-2.2z" fill="#000000"/><path d="M6 21c2.5-3 9.5-3 12 0"/></svg>'
 ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
 CHEV='<span class="faq-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>'
 SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>'
@@ -41,6 +40,8 @@ def page(fname,title,desc,active,main):
   <meta name="description" content="{desc}">
   <title>{title} — {APP}</title>
   <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="app-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -53,7 +54,7 @@ def page(fname,title,desc,active,main):
   <div class="site-shell">
     <header class="site-header">
       <a class="brand" href="index.html">
-        <span class="logo-tile" aria-hidden="true">{LOGO}</span>
+        <img class="logo-tile" src="app-icon.png" width="44" height="44" alt="">
         <span class="brand-copy">
           <span class="brand-wordmark">{APP}</span>
           <span class="brand-tagline">Your playlists, on your car screen</span>
@@ -257,6 +258,7 @@ The pages are generated: edit the text in `build.py`, then run `python3 build.py
 - Each page stands alone (no page tabs), because the app opens one page at a time in its in-app browser.
 - Design: the app's OLED system (black canvas, #141416 surfaces, #242428 borders, #FF9900 brand, Figtree). Layout follows the TV Cast help site.
 - Figtree is self-hosted (`fonts/figtree-latin.woff2`, SIL OFL) and preloaded. Don't go back to a Google Fonts `@import`: it chains two extra domains before the first paint.
+- `app-icon.png` (header logo, apple-touch-icon, 180px) and `favicon.png` (64px) are exported from the app's `AppIcon.icon` with Icon Composer's `ictool` (`--export-image --platform iOS --rendition Default`). Export them again whenever the app icon changes.
 - The DMCA contact must match the bundled `terms-of-use.html` in the app.
 
 ## Content rules

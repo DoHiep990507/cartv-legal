@@ -14,6 +14,7 @@ The pages are generated: edit the text in `build.py`, then run `python3 build.py
 - Each page stands alone (no page tabs), because the app opens one page at a time in its in-app browser.
 - Design: the app's OLED system (black canvas, #141416 surfaces, #242428 borders, #FF9900 brand, Figtree). Layout follows the TV Cast help site.
 - Figtree is self-hosted (`fonts/figtree-latin.woff2`, SIL OFL) and preloaded. Don't go back to a Google Fonts `@import`: it chains two extra domains before the first paint.
+- `app-icon.png` (header logo, apple-touch-icon, 180px) and `favicon.png` (64px) are exported from the app's `AppIcon.icon` with Icon Composer's `ictool` (`--export-image --platform iOS --rendition Default`). Export them again whenever the app icon changes.
 - The DMCA contact must match the bundled `terms-of-use.html` in the app.
 
 ## Content rules
