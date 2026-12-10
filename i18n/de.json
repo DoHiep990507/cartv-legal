@@ -1,0 +1,271 @@
+{
+ "lang": "de",
+ "prevails": "Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, ist die englische Fassung maßgeblich.",
+ "tagline": "Deine Playlists auf deinem Autobildschirm",
+ "footer": {
+  "faq": "FAQ",
+  "privacy": "Datenschutzerklärung",
+  "terms": "Nutzungsbedingungen"
+ },
+ "contact": {
+  "aria": "Support kontaktieren",
+  "eyebrow": "Direkter Support",
+  "title": "Brauchst du noch Hilfe?",
+  "button": "Support kontaktieren"
+ },
+ "notice": {
+  "title": "Deine Playlists, deine Inhalte",
+  "body": "Wir stellen keine Sender bereit und hosten keine. Füge nur Playlists hinzu, die dir gehören oder die du nutzen darfst."
+ },
+ "effectiveDate": "Gültig ab: 9. Dezember 2026",
+ "sectionsAria": "Abschnitte",
+ "overview": "Übersicht",
+ "summaryAria": "Zusammenfassung",
+ "index": {
+  "title": "Hilfe & Datenschutz",
+  "desc": "Hilfe, FAQ, Datenschutzerklärung und Nutzungsbedingungen für Car TV Player.",
+  "eyebrow": "Support-Center",
+  "heading": "Hilfe &amp; Datenschutz",
+  "intro": "Füge deine eigene M3U- oder Xtream-Playlist hinzu, schau sie auf deinem iPhone und übertrage sie auf deinen CarPlay-Bildschirm, während du parkst. So funktioniert es und so gehen wir mit deinen Daten um.",
+  "cards": [
+   {
+    "meta": "Wissensdatenbank · 01",
+    "title": "FAQ",
+    "desc": "Playlists hinzufügen, auf CarPlay schauen, Wiedergabeprobleme und Datenschutz."
+   },
+   {
+    "meta": "Rechtliches · 02",
+    "title": "Datenschutzerklärung",
+    "desc": "Was Car TV Player mit deinen Daten macht und was nicht."
+   },
+   {
+    "meta": "Rechtliches · 03",
+    "title": "Nutzungsbedingungen",
+    "desc": "Die Nutzung der App, deine Playlists und deine Verantwortung."
+   }
+  ],
+  "contact": "Öffne in der App Einstellungen → Support kontaktieren oder schreib uns eine E-Mail. Nenn uns dein iPhone-Modell und deine iOS-Version, dann melden wir uns bei dir."
+ },
+ "faq": {
+  "title": "FAQ",
+  "desc": "Antworten zum Hinzufügen von Playlists, zum Schauen auf CarPlay und zur Wiedergabe in Car TV Player.",
+  "eyebrow": "Wissensdatenbank · 01",
+  "heading": "Häufig gestellte Fragen",
+  "intro": "Schnelle Antworten zum Hinzufügen von Playlists, zum Schauen auf CarPlay und zur Behebung von Wiedergabeproblemen.",
+  "tocAria": "FAQ-Abschnitte",
+  "contact": "Nenn uns dein iPhone-Modell, deine iOS-Version und was du tun wolltest. Bei Konto oder Sendern deines Anbieters können wir nicht helfen.",
+  "groups": [
+   {
+    "id": "about",
+    "title": "Über Car TV Player",
+    "items": [
+     [
+      "info",
+      "Was ist Car TV Player?",
+      "<p>Car TV Player ist ein Mediaplayer für iPhone und CarPlay. Du fügst deine eigene Playlist hinzu (einen <strong>M3U-Link</strong> oder einen <strong>Xtream</strong>-Login von deinem Anbieter) und schaust ihre Sender dann auf deinem iPhone oder auf dem CarPlay-Bildschirm deines Autos, während du parkst.</p>"
+     ],
+     [
+      "alert",
+      "Enthält die App Sender?",
+      "<p>Nein. Car TV Player stellt keine Sender oder Streams bereit, hostet keine und verkauft keine. Alles, was du schaust, stammt aus den Playlists, die du hinzufügst. Füge nur Playlists hinzu, die dir gehören oder die du nutzen darfst. Siehe unsere <a href=\"terms.html\">Nutzungsbedingungen</a>.</p>"
+     ],
+     [
+      "shield",
+      "Sind meine Daten sicher?",
+      "<p>Ja. Deine Playlists und Logins bleiben auf deinem iPhone und gehen nur an den Server, auf den sie verweisen. Wir erheben keine personenbezogenen Daten. Details findest du in der <a href=\"privacy.html\">Datenschutzerklärung</a>.</p>"
+     ]
+    ]
+   },
+   {
+    "id": "playlists",
+    "title": "Playlists hinzufügen",
+    "items": [
+     [
+      "link",
+      "Wie füge ich eine M3U-Playlist hinzu?",
+      "<ol class=\"steps\"><li>Tippe im Tab Start auf <strong>Playlist importieren</strong>.</li><li>Wähle <strong>M3U-Link</strong> und füge die Playlist-URL deines Anbieters ein.</li><li>Gib ihr optional einen Namen, tippe dann auf <strong>Playlist hinzufügen</strong> und warte, bis die Sender geladen sind.</li></ol>",
+      true
+     ],
+     [
+      "server",
+      "Wie füge ich ein Xtream-Konto hinzu?",
+      "<ol class=\"steps\"><li>Tippe auf <strong>Playlist importieren</strong> und wähle dann <strong>Xtream</strong>.</li><li>Gib die Server-URL (zum Beispiel <code>http://example.com:8000</code>), deinen Benutzernamen und dein Passwort ein.</li><li>Tippe auf <strong>Playlist hinzufügen</strong>.</li></ol><p>Alle drei Angaben bekommst du von deinem Anbieter. Wir können sie nicht für dich nachschlagen oder zurücksetzen.</p>"
+     ],
+     [
+      "search",
+      "Wo finde ich meinen Playlist-Link?",
+      "<p>Deinen Playlist-Link oder Xtream-Login schickt dir der Dienst, den du abonniert hast, meist per E-Mail oder in deinem Konto auf dessen Website. <strong>URL finden</strong> auf dem Bildschirm „Playlist hinzufügen“ öffnet eine Google-Suche, die dir beim Suchen hilft. Wir stellen keines der Ergebnisse bereit, prüfen keines und empfehlen keines: Nutze nur eine Playlist, die du rechtmäßig schauen darfst.</p>"
+     ],
+     [
+      "alert",
+      "Mein Link funktioniert nicht. Was sollte ich prüfen?",
+      "<ul class=\"bullet-list\"><li>Kopiere den ganzen Link noch einmal. Er sollte mit <code>http://</code> oder <code>https://</code> beginnen.</li><li>Öffne den Link in Safari: Lädt er dort nicht, ist der Server nicht erreichbar oder der Link abgelaufen. Wende dich an deinen Anbieter.</li><li>Prüfe bei Xtream die Serveradresse einschließlich Port sowie deinen Benutzernamen und dein Passwort.</li><li>Große Playlists brauchen etwas Zeit zum Laden. Lass die App geöffnet, bis der Vorgang abgeschlossen ist.</li></ul>"
+     ],
+     [
+      "list",
+      "Kann ich mehr als eine Playlist hinzufügen?",
+      "<p>Ja. Um eine Playlist umzubenennen oder zu löschen, öffne <strong>Playlists verwalten</strong>. Wenn du eine Playlist löschst, werden sie und ihre Sender von deinem iPhone entfernt.</p>"
+     ]
+    ]
+   },
+   {
+    "id": "carplay",
+    "title": "Auf CarPlay schauen",
+    "items": [
+     [
+      "car",
+      "Wie schaue ich auf dem Bildschirm meines Autos?",
+      "<ol class=\"steps\"><li>Schließ dein iPhone an oder verbinde es drahtlos mit CarPlay.</li><li>Öffne Car TV Player auf dem CarPlay-Display deines Autos.</li><li>Wähle einen Sender auf deinem iPhone oder im Auto und leg los.</li></ol>"
+     ],
+     [
+      "pause",
+      "Warum stoppt das Video, wenn das Auto fährt?",
+      "<p>Zu deiner Sicherheit wird Video auf dem Autobildschirm nur angezeigt, während du parkst. Über 20 km/h wird das Bild ausgeblendet und ein Hinweis erscheint. Es kehrt zurück, sobald das Auto 5 Sekunden lang unter 10 km/h bleibt.</p>"
+     ],
+     [
+      "pin",
+      "Warum fragt die App nach meinem Standort?",
+      "<p>Nur um die Geschwindigkeit des Autos zu kennen, damit sie Video ausblenden kann, während du fährst. Dein Standort bleibt auf deinem iPhone und wird nie gespeichert oder gesendet. Wenn du die Ortungsdienste ausschaltest, bleibt Video auf dem Autobildschirm ausgeblendet.</p>"
+     ],
+     [
+      "phone",
+      "Kann ich stattdessen auf meinem iPhone schauen?",
+      "<p>Ja. Jeder Sender läuft auf deinem iPhone, im Hochformat oder im Vollbild. Bitte schau nicht, während du fährst.</p>"
+     ]
+    ]
+   },
+   {
+    "id": "playback",
+    "title": "Wiedergabe",
+    "items": [
+     [
+      "play",
+      "Ein Sender lässt sich nicht abspielen. Was kann ich tun?",
+      "<ul class=\"bullet-list\"><li>Probier einen anderen Sender. Wenn nur einige Sender nicht funktionieren, ist der Stream bei deinem Anbieter vielleicht offline.</li><li>Prüfe deine Mobilfunk- oder WLAN-Verbindung.</li><li>Tippe in der Fehlermeldung auf <strong>Erneut versuchen</strong>.</li><li>Wenn gar nichts läuft, ist deine Playlist vielleicht abgelaufen. Wende dich an deinen Anbieter.</li></ul>"
+     ],
+     [
+      "wifi",
+      "Das Video puffert ständig.",
+      "<p>Streams brauchen eine stabile Verbindung. Geh an einen Ort mit besserem Empfang, schließ Apps, die viele Daten verbrauchen, oder versuch den Sender später noch einmal. Manche Anbieter begrenzen, wie viele Geräte gleichzeitig schauen können.</p>"
+     ]
+    ]
+   },
+   {
+    "id": "privacy",
+    "title": "Datenschutz & Support",
+    "items": [
+     [
+      "lock",
+      "Seht ihr meine Playlists oder Passwörter?",
+      "<p>Nein. Playlist-Links und Xtream-Logins werden auf deinem iPhone gespeichert. Die App sendet sie nur an den Server, zu dem sie gehören, und zwar in dem Moment, in dem sie deine Sender lädt.</p>"
+     ],
+     [
+      "info",
+      "Erhebt ihr Daten über mich?",
+      "<p>Nein. Es gibt keine Konten, keine Analysen, keine Werbung und kein Tracking. Alles, was die App speichert, bleibt auf deinem iPhone. Siehe die <a href=\"privacy.html\">Datenschutzerklärung</a>.</p>"
+     ],
+     [
+      "trash",
+      "Wie lösche ich meine Daten?",
+      "<p>Entferne eine Playlist unter <strong>Playlists verwalten</strong> oder lösche die App, um alles zu entfernen, was sie gespeichert hat. Darüber hinaus speichern wir nichts über dich.</p>"
+     ],
+     [
+      "mail",
+      "Wie erreiche ich euch?",
+      "<p>Öffne <strong>Einstellungen → Support kontaktieren</strong> in der App oder schreib an <a href=\"mailto:{MAIL}\">{MAIL}</a>. Fragen zu Konto, Sendern oder Abrechnung eines Anbieters musst du an diesen Anbieter richten.</p>"
+     ]
+    ]
+   }
+  ]
+ },
+ "privacy": {
+  "meta": "Rechtliches · 02",
+  "title": "Datenschutzerklärung",
+  "desc": "Was Car TV Player mit deinen Informationen macht.",
+  "intro": "Was {APP} mit deinen Informationen macht.",
+  "summaryTitle": "Kurz gesagt",
+  "bullets": [
+   "Wir erheben keine personenbezogenen Daten: keine Konten, keine Analysen, keine Werbung, kein Tracking.",
+   "Deine Playlists und Logins werden <strong>auf deinem iPhone gespeichert</strong>.",
+   "Der Standort wird <strong>nur auf deinem iPhone</strong> verwendet, um Video auszublenden, während das Auto fährt."
+  ],
+  "items": [
+   [
+    "Was die App auf deinem iPhone speichert",
+    "<p>Die M3U-Links, Xtream-Serveradressen, Benutzernamen und Passwörter, die du eingibst, deine Playlist-Namen und die Senderlisten, die sie laden, werden in einer Datenbank auf deinem Gerät gespeichert, damit du wieder schauen kannst. Auch einige Einstellungen, etwa die zuletzt gewählte Kategorie und deine Antworten bei der Einrichtung, werden dort gespeichert.</p><p>Nichts davon wird an uns gesendet.</p>"
+   ],
+   [
+    "Verbindung zu deinen Playlists",
+    "<p>Um einen Xtream-Login zu prüfen, Sender zu laden oder einen Stream abzuspielen, verbindet sich dein iPhone direkt mit dem Server in deiner Playlist. Dieser Anbieter kann deine IP-Adresse und deine Anfragen sehen; dafür gilt seine eigene Datenschutzerklärung. Wir haben keine Verbindung zu einem Anbieter und keine Kontrolle über ihn.</p>"
+   ],
+   [
+    "Standort",
+    "<p>Mit deiner Erlaubnis liest die App, während sie geöffnet ist, die Geschwindigkeit des Autos aus deinem Standort. Über 20 km/h wird Video auf dem Autobildschirm ausgeblendet; es kehrt zurück, sobald das Auto 5 Sekunden lang unter 10 km/h bleibt. Dies geschieht auf deinem iPhone, und dein Standort wird weder gespeichert noch irgendwohin gesendet.</p>"
+   ],
+   [
+    "Support kontaktieren",
+    "<p>„Support kontaktieren“ öffnet deine E-Mail-App mit einer Nachricht, die du vor dem Senden überprüfst. Sie enthält die App-Version und deine iOS-Version. Was du uns sendest, verwenden wir nur, um dir zu antworten. Unsere Adresse ist <a href=\"mailto:{MAIL}\">{MAIL}</a>.</p>"
+   ],
+   [
+    "Diese Website",
+    "<p>Diese Seiten setzen keine Cookies und führen keine Analysen durch. Sie werden auf GitHub Pages gehostet, das gemäß der Datenschutzerklärung von GitHub übliche Serverprotokolle, etwa IP-Adressen, speichern kann.</p>"
+   ],
+   [
+    "Deine Wahlmöglichkeiten",
+    "<p>Du kannst die Ortungsdienste jederzeit in den iPhone-Einstellungen → Datenschutz &amp; Sicherheit ausschalten. Video auf dem Autobildschirm bleibt dann ausgeblendet, weil die App nicht erkennen kann, ob das Auto fährt. Lösche eine Playlist unter „Playlists verwalten“ oder lösche die App, um alles zu entfernen, was sie gespeichert hat.</p>"
+   ],
+   [
+    "Änderungen",
+    "<p>Wenn sich diese Erklärung ändert, aktualisieren wir diese Seite und das oben angegebene Gültigkeitsdatum.</p>"
+   ]
+  ],
+  "contact": "Fragen zum Datenschutz oder zu Berechtigungen? Schreib uns eine E-Mail, dann melden wir uns bei dir."
+ },
+ "terms": {
+  "meta": "Rechtliches · 03",
+  "title": "Nutzungsbedingungen",
+  "desc": "Nutzungsbedingungen für Car TV Player, einen Mediaplayer für deine eigenen Playlists.",
+  "intro": "Danke, dass du dich für {FULL} entschieden hast. Die App spielt M3U- und Xtream-Playlists ab, die du hinzufügst. Bitte lies diese Bedingungen, bevor du sie nutzt.",
+  "summaryTitle": "Kurz gesagt",
+  "bullets": [
+   "{APP} ist <strong>ausschließlich ein Mediaplayer</strong>. Die App hostet keine Inhalte und stellt keine bereit.",
+   "Du bist <strong>allein verantwortlich</strong> für die Playlists und Streams, die du hinzufügst.",
+   "Video auf dem Autobildschirm ist für die Nutzung <strong>im geparkten Zustand</strong> bestimmt."
+  ],
+  "items": [
+   [
+    "Annahme der Bedingungen",
+    "<p>Indem du {FULL} (die „App“) herunterlädst oder nutzt, stimmst du diesen Bedingungen zu. Wenn du nicht zustimmst, nutze die App nicht.</p>"
+   ],
+   [
+    "Was diese App ist",
+    "<p>Die App ist ausschließlich ein Mediaplayer. Sie hostet, speichert, verbreitet oder überträgt keine Audio- oder Videoinhalte. Alle Playlists und Streams stammen von dir, über M3U-Links oder Xtream-Logins Dritter. Die App steht in keiner Verbindung zu Inhalteanbietern, IPTV-Diensten oder Streaming-Plattformen und übernimmt keine Verantwortung für die Rechtmäßigkeit, Verfügbarkeit oder Richtigkeit der Inhalte, auf die du mit ihr zugreifst.</p>"
+   ],
+   [
+    "Deine Verantwortung",
+    "<ul class=\"bullet-list\"><li>Du bist allein verantwortlich für die Playlists und Stream-URLs, die du importierst.</li><li>Importiere nur Inhalte, auf die du in deinem Land oder deiner Region rechtmäßig zugreifen darfst.</li><li>Nutze die App nicht, um auf Inhalte zuzugreifen, die Urheberrechte oder andere Rechte des geistigen Eigentums verletzen, oder um solche Inhalte zu verbreiten oder zu vervielfältigen.</li><li>Du darfst die App nicht zurückentwickeln (Reverse Engineering), kopieren, verändern oder abgeleitete Versionen davon erstellen.</li><li>Alle Folgen des Zugriffs auf rechtsverletzende Inhalte liegen allein in deiner Verantwortung.</li></ul>"
+   ],
+   [
+    "Sicherheit beim Fahren",
+    "<p>Die App blendet Video auf dem Autobildschirm aus, während das Auto fährt, und zeigt einen Hinweis an. Schau niemals Videos und nutze die App niemals auf eine Weise, die dich beim Fahren ablenkt. Halte dich immer an die Verkehrsregeln und achte auf die Straße.</p>"
+   ],
+   [
+    "Haftungsausschluss",
+    "<ul class=\"bullet-list\"><li>Die App bietet keine Inhalte von Drittanbietern an, bewirbt keine und steht mit keinem Drittanbieter von Inhalten in Verbindung.</li><li>Wir lehnen das Streamen, Aufzeichnen oder Weiterverbreiten urheberrechtlich geschützter Inhalte ohne Erlaubnis des Rechteinhabers entschieden ab.</li><li>Die App übernimmt keine Haftung für Ansprüche, Verluste oder Schäden, ob direkt oder indirekt, die aus Inhalten Dritter entstehen, auf die über sie zugegriffen wird.</li></ul>"
+   ],
+   [
+    "Urheberrecht &amp; geistiges Eigentum",
+    "<p>Wenn du Rechteinhaber bist und der Meinung bist, dass Inhalte, die über den Stream eines Nutzers erreichbar sind, dein Urheberrecht verletzen, wende dich direkt an den Anbieter des Streams: Die App kontrolliert oder hostet diese Inhalte nicht. Für Urheberrechtshinweise oder Anfragen zum geistigen Eigentum wende dich an <a href=\"mailto:{MAIL}\">{MAIL}</a>. Wir antworten innerhalb von 5 Werktagen.</p>"
+   ],
+   [
+    "App-Updates und Einstellung",
+    "<p>Die App kann jederzeit ohne Vorankündigung aktualisiert oder eingestellt werden. Wird sie eingestellt, endet dein Recht, sie zu nutzen, und du solltest sie von deinem Gerät löschen.</p>"
+   ],
+   [
+    "Änderungen dieser Bedingungen",
+    "<p>Diese Bedingungen können von Zeit zu Zeit aktualisiert werden. Änderungen treten mit ihrer Veröffentlichung in Kraft, und wenn du die App danach weiter nutzt, akzeptierst du sie.</p>"
+   ]
+  ],
+  "contact": "Fragen zu diesen Bedingungen? Schreib uns eine E-Mail, dann melden wir uns bei dir."
+ }
+}

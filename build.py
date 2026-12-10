@@ -29,9 +29,24 @@ I={
 def icon(name,tile='tile--surface',sm=True):
     return f'<span class="icon-tile {"icon-tile--sm " if sm else ""}{tile}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{I[name]}</svg></span>'
 
-def page(fname,title,desc,active,main):
-    html=f'''<!DOCTYPE html>
-<html lang="en">
+LANGS = ['en', 'zh-Hans', 'ja', 'de']
+
+
+def build(T):
+    """Writes every page of one language. English stays at the site root (the links the app shipped with); the others
+    go to a folder named after the language, so assets are one level up."""
+    lang = T['lang']
+    out = OUT if lang == 'en' else os.path.join(OUT, lang)
+    os.makedirs(out, exist_ok=True)
+    up = '' if lang == 'en' else '../'
+
+    def fill(s):
+        return s.replace('{APP}', APP).replace('{FULL}', FULL).replace('{MAIL}', MAIL)
+
+    def page(fname, title, desc, main):
+        F = T['footer']
+        html = f'''<!DOCTYPE html>
+<html lang="{lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -39,10 +54,10 @@ def page(fname,title,desc,active,main):
   <meta name="theme-color" content="#000000">
   <meta name="description" content="{desc}">
   <title>{title} — {APP}</title>
-  <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="app-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="{up}fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="{up}favicon.png">
+  <link rel="apple-touch-icon" href="{up}app-icon.png">
+  <link rel="stylesheet" href="{up}style.css">
 </head>
 <body>
   <div class="bg-blooms" aria-hidden="true">
@@ -54,10 +69,10 @@ def page(fname,title,desc,active,main):
   <div class="site-shell">
     <header class="site-header">
       <a class="brand" href="index.html">
-        <img class="logo-tile" src="app-icon.png" width="44" height="44" alt="">
+        <img class="logo-tile" src="{up}app-icon.png" width="44" height="44" alt="">
         <span class="brand-copy">
           <span class="brand-wordmark">{APP}</span>
-          <span class="brand-tagline">Your playlists, on your car screen</span>
+          <span class="brand-tagline">{T['tagline']}</span>
         </span>
       </a>
     </header>
@@ -69,141 +84,119 @@ def page(fname,title,desc,active,main):
     <footer class="site-footer">
       <span>© 2026 {APP}</span>
       <div class="footer-links">
-        <a href="faq.html">FAQ</a>
+        <a href="faq.html">{F['faq']}</a>
         <span aria-hidden="true">·</span>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html">{F['privacy']}</a>
         <span aria-hidden="true">·</span>
-        <a href="terms.html">Terms of Use</a>
+        <a href="terms.html">{F['terms']}</a>
       </div>
     </footer>
   </div>
 </body>
 </html>
 '''
-    open(os.path.join(OUT,fname),'w').write(html)
+        open(os.path.join(out, fname), 'w').write(fill(html))
 
-def contact(text):
-    return f'''      <section class="contact-card" aria-label="Contact support">
+    def contact(text):
+        C = T['contact']
+        return f'''      <section class="contact-card" aria-label="{C['aria']}">
         <div>
-          <span class="eyebrow">Direct Support</span>
-          <h2 class="contact-title">Still need help?</h2>
+          <span class="eyebrow">{C['eyebrow']}</span>
+          <h2 class="contact-title">{C['title']}</h2>
           <p class="contact-desc">{text}</p>
         </div>
-        <a class="contact-btn" href="mailto:{MAIL}"><span>Contact Support</span>{ARROW}</a>
+        <a class="contact-btn" href="mailto:{MAIL}"><span>{C['button']}</span>{ARROW}</a>
       </section>'''
 
-def hub(href,ic,tile,meta,t,d):
-    return f'''          <a class="glass-card hub-card" href="{href}">
+    def hub(href, ic, tile, card):
+        return f'''          <a class="glass-card hub-card" href="{href}">
             {icon(ic,tile,sm=False)}
             <span class="hub-card-body">
-              <span class="hub-card-meta">{meta}</span>
-              <span class="hub-card-title">{t}</span>
-              <span class="hub-card-desc">{d}</span>
+              <span class="hub-card-meta">{card['meta']}</span>
+              <span class="hub-card-title">{card['title']}</span>
+              <span class="hub-card-desc">{card['desc']}</span>
             </span>
             <span class="arrow-circle">{ARROW}</span>
           </a>'''
 
-NOTICE=f'''<div class="notice-card">{SHIELD}<div><strong>Your playlists, your content</strong>We don’t provide or host any channels. Only add playlists you own or have permission to use.</div></div>'''
+    N = T['notice']
+    notice = f'''<div class="notice-card">{SHIELD}<div><strong>{N['title']}</strong>{N['body']}</div></div>'''
 
-# ---------- index ----------
-page('index.html','Help & Privacy','Help, FAQ, privacy policy and terms of use for Car TV Player.','index',f'''      <div class="hub-layout">
+    # ---------- index ----------
+    X = T['index']
+    c1, c2, c3 = X['cards']
+    page('index.html', X['title'], X['desc'], f'''      <div class="hub-layout">
         <section class="hub-hero">
-          <span class="eyebrow">Support Center</span>
-          <h1 class="display-title">Help &amp; Privacy</h1>
-          <p class="hero-intro">Add your own M3U or Xtream playlist, watch it on your iPhone, and cast it to your CarPlay screen while you’re parked. Here’s how it works, and how we look after your data.</p>
-          {NOTICE}
+          <span class="eyebrow">{X['eyebrow']}</span>
+          <h1 class="display-title">{X['heading']}</h1>
+          <p class="hero-intro">{X['intro']}</p>
+          {notice}
         </section>
         <div class="hub-cards">
-{hub("faq.html","help","tile--brand","Knowledge Base · 01","FAQ","Adding playlists, watching on CarPlay, playback problems and privacy.")}
-{hub("privacy.html","shield","tile--surface","Legal · 02","Privacy Policy","What Car TV Player does, and doesn’t do, with your data.")}
-{hub("terms.html","doc","tile--graphite","Legal · 03","Terms of Use","Using the app, your playlists and your responsibilities.")}
+{hub("faq.html","help","tile--brand",c1)}
+{hub("privacy.html","shield","tile--surface",c2)}
+{hub("terms.html","doc","tile--graphite",c3)}
         </div>
       </div>
 
-{contact("In the app, open Settings → Contact Support, or send us an email. Tell us your iPhone model and iOS version and we’ll get back to you.")}''')
+{contact(X['contact'])}''')
 
-# ---------- faq ----------
-def q(ic,question,answer,open_=False):
-    return f'''              <details class="glass-card faq-item"{" open" if open_ else ""}>
+    # ---------- faq ----------
+    def q(ic, question, answer, open_=False):
+        return f'''              <details class="glass-card faq-item"{" open" if open_ else ""}>
                 <summary class="faq-summary">{icon(ic)}<span class="faq-question">{question}</span>{CHEV}</summary>
                 <div class="faq-answer">{answer}</div>
               </details>'''
-groups=[
-('about','About Car TV Player',[
- q('info','What is Car TV Player?','<p>Car TV Player is a media player for iPhone and CarPlay. You add your own playlist (an <strong>M3U link</strong> or an <strong>Xtream</strong> login from your provider), then watch its channels on your iPhone or on your car’s CarPlay screen while you’re parked.</p>'),
- q('alert','Does the app come with channels?','<p>No. Car TV Player doesn’t provide, host or sell any channels or streams. Everything you watch comes from the playlists you add. Only add playlists you own or have permission to use. See our <a href="terms.html">Terms of Use</a>.</p>'),
- q('shield','Is my data safe?','<p>Yes. Your playlists and logins stay on your iPhone and go only to the server they point to. We don’t collect any personal data. Read the <a href="privacy.html">Privacy Policy</a> for details.</p>'),
-]),
-('playlists','Adding playlists',[
- q('link','How do I add an M3U playlist?','<ol class="steps"><li>On Home, tap <strong>Import Playlist</strong>.</li><li>Choose <strong>M3U link</strong> and paste the playlist URL from your provider.</li><li>Optionally give it a name, then tap <strong>Add playlist</strong> and wait for the channels to load.</li></ol>',True),
- q('server','How do I add an Xtream account?','<ol class="steps"><li>Tap <strong>Import Playlist</strong>, then choose <strong>Xtream</strong>.</li><li>Enter the server URL (for example <code>http://example.com:8000</code>), your username and your password.</li><li>Tap <strong>Add playlist</strong>.</li></ol><p>All three details come from your provider. We can’t look them up or reset them for you.</p>'),
- q('search','Where do I find my playlist link?','<p>Your playlist link or Xtream login is sent by the service you subscribed to, usually by email or in your account on their website. <strong>Find URL</strong> on the Add playlist screen opens a Google search to help you look. We don’t provide, check or recommend any of the results: only use a playlist you have the right to watch.</p>'),
- q('alert','My link doesn’t work. What should I check?','<ul class="bullet-list"><li>Copy the whole link again. It should start with <code>http://</code> or <code>https://</code>.</li><li>Open the link in Safari: if it doesn’t load there, the server is down or the link has expired. Contact your provider.</li><li>For Xtream, check the server address, including the port, and your username and password.</li><li>Large playlists can take a little while to load. Keep the app open until it finishes.</li></ul>'),
- q('list','Can I add more than one playlist?','<p>Yes. To rename or delete a playlist, open <strong>Manage your playlists</strong>. Deleting a playlist removes it and its channels from your iPhone.</p>'),
-]),
-('carplay','Watching on CarPlay',[
- q('car','How do I watch on my car screen?','<ol class="steps"><li>Plug in your iPhone or connect to CarPlay wirelessly.</li><li>Open Car TV Player on your car’s CarPlay display.</li><li>Pick a channel on your iPhone or in the car and start watching.</li></ol>'),
- q('pause','Why does the video stop when the car moves?','<p>For your safety, video on the car screen is only shown while you’re parked. Above 20 km/h the picture is hidden and a reminder appears. It comes back once the car stays below 10 km/h for 5 seconds.</p>'),
- q('pin','Why does the app ask for my location?','<p>Only to know the car’s speed, so it can hide video while you drive. Your location stays on your iPhone and is never stored or sent. If you turn Location off, video on the car screen stays hidden.</p>'),
- q('phone','Can I watch on my iPhone instead?','<p>Yes. Any channel plays on your iPhone, in portrait or full screen. Please don’t watch while you’re driving.</p>'),
-]),
-('playback','Playback',[
- q('play','A channel won’t play. What can I do?','<ul class="bullet-list"><li>Try another channel. If only some channels fail, the stream may be offline on your provider’s side.</li><li>Check your mobile data or Wi‑Fi connection.</li><li>Tap <strong>Try Again</strong> on the error message.</li><li>If nothing plays, your playlist may have expired. Contact your provider.</li></ul>'),
- q('wifi','The video keeps buffering.','<p>Streams need a steady connection. Move to a spot with better signal, close apps that use a lot of data, or try the channel again later. Some providers limit how many devices can watch at the same time.</p>'),
-]),
-('privacy','Privacy & support',[
- q('lock','Do you see my playlists or passwords?','<p>No. Playlist links and Xtream logins are kept on your iPhone. The app only sends them to the server they belong to, at the moment it loads your channels.</p>'),
- q('info','Do you collect any of my data?','<p>No. There are no accounts, analytics, ads or tracking. Everything the app saves stays on your iPhone. See the <a href="privacy.html">Privacy Policy</a>.</p>'),
- q('trash','How do I delete my data?','<p>Remove a playlist in <strong>Manage your playlists</strong>, or delete the app to clear everything it saved. We hold nothing else about you.</p>'),
-
- q('mail','How do I contact you?','<p>Open <strong>Settings → Contact Support</strong> in the app, or write to <a href="mailto:'+MAIL+'">'+MAIL+'</a>. Questions about a provider’s account, channels or billing need to go to that provider.</p>'),
-])
-]
-n=len(groups)
-toc=''.join(f'<a class="toc-link" href="#{gid}"><span>{gt}</span><span>{i+1:02d}</span></a>' for i,(gid,gt,_) in enumerate(groups))
-secs=''.join(f'''          <section id="{gid}" class="faq-group">
-            <div class="faq-group-head"><span class="eyebrow">{gt}</span><span class="section-num">{i+1:02d} / {n:02d}</span></div>
+    Q = T['faq']
+    groups = Q['groups']
+    n = len(groups)
+    toc = ''.join(f'<a class="toc-link" href="#{g["id"]}"><span>{g["title"]}</span><span>{i+1:02d}</span></a>' for i, g in enumerate(groups))
+    secs = ''.join(f'''          <section id="{g['id']}" class="faq-group">
+            <div class="faq-group-head"><span class="eyebrow">{g['title']}</span><span class="section-num">{i+1:02d} / {n:02d}</span></div>
             <div class="faq-list">
-{chr(10).join(items)}
+{chr(10).join(q(*item) for item in g['items'])}
             </div>
           </section>
-''' for i,(gid,gt,items) in enumerate(groups))
-page('faq.html','FAQ','Answers about adding playlists, watching on CarPlay and playback in Car TV Player.','faq',f'''      <div class="editorial-split">
+''' for i, g in enumerate(groups))
+    page('faq.html', Q['title'], Q['desc'], f'''      <div class="editorial-split">
         <aside class="editorial-aside">
-          <span class="eyebrow">Knowledge Base · 01</span>
-          <h1 class="display-title display-title--sub">Frequently asked questions</h1>
-          <p class="hero-intro">Quick answers about adding playlists, watching on CarPlay and fixing playback.</p>
-          <nav class="aside-toc" aria-label="FAQ sections">{toc}</nav>
+          <span class="eyebrow">{Q['eyebrow']}</span>
+          <h1 class="display-title display-title--sub">{Q['heading']}</h1>
+          <p class="hero-intro">{Q['intro']}</p>
+          <nav class="aside-toc" aria-label="{Q['tocAria']}">{toc}</nav>
         </aside>
         <div class="editorial-flow">
 {secs}        </div>
       </div>
 
-{contact("Tell us your iPhone model, iOS version and what you were trying to do. We can’t help with your provider’s account or channels.")}''')
+{contact(Q['contact'])}''')
 
-# ---------- policy pages ----------
-def cards(items):
-    n=len(items)
-    return ''.join(f'''            <article class="glass-card policy-card" id="s{i+1}">
+    # ---------- policy pages ----------
+    def cards(items):
+        n = len(items)
+        return ''.join(f'''            <article class="glass-card policy-card" id="s{i+1}">
               <div class="policy-card-head"><h2 class="policy-title">{t}</h2><span class="section-num">{i+1:02d} / {n:02d}</span></div>
               <div class="policy-body">{b}</div>
             </article>
-''' for i,(t,b) in enumerate(items))
+''' for i, (t, b) in enumerate(items))
 
-def legal(fname,meta,title,intro,summary_title,bullets,items,ctext,desc):
-    bl=''.join(f'<li>{b}</li>' for b in bullets)
-    page(fname,title,desc,fname[:-5],f'''      <div class="editorial-split">
+    def legal(fname, L):
+        bl = ''.join(f'<li>{b}</li>' for b in L['bullets'])
+        items = L['items']
+        # A translation says the English text is the one that counts.
+        prevails = f'\n          <p class="effective-date">{T["prevails"]}</p>' if T['prevails'] else ''
+        page(fname, L['title'], L['desc'], f'''      <div class="editorial-split">
         <aside class="editorial-aside">
-          <span class="eyebrow">{meta}</span>
-          <h1 class="display-title display-title--sub">{title}</h1>
-          <p class="effective-date">Effective date: December 9, 2026</p>
-          <p class="hero-intro">{intro}</p>
-          <nav class="aside-toc" aria-label="Sections">{''.join(f'<a class="toc-link" href="#s{i+1}"><span>{t}</span><span>{i+1:02d}</span></a>' for i,(t,_) in enumerate(items))}</nav>
+          <span class="eyebrow">{L['meta']}</span>
+          <h1 class="display-title display-title--sub">{L['title']}</h1>
+          <p class="effective-date">{T['effectiveDate']}</p>{prevails}
+          <p class="hero-intro">{L['intro']}</p>
+          <nav class="aside-toc" aria-label="{T['sectionsAria']}">{''.join(f'<a class="toc-link" href="#s{i+1}"><span>{t}</span><span>{i+1:02d}</span></a>' for i,(t,_) in enumerate(items))}</nav>
         </aside>
         <div class="editorial-flow">
-          <section class="summary-card" aria-label="Summary">
-            <span class="eyebrow">Overview</span>
-            <h2 class="summary-title">{summary_title}</h2>
+          <section class="summary-card" aria-label="{T['summaryAria']}">
+            <span class="eyebrow">{T['overview']}</span>
+            <h2 class="summary-title">{L['summaryTitle']}</h2>
             <ul class="bullet-list">{bl}</ul>
           </section>
           <div class="policy-cards">
@@ -211,36 +204,17 @@ def legal(fname,meta,title,intro,summary_title,bullets,items,ctext,desc):
         </div>
       </div>
 
-{contact(ctext)}''')
+{contact(L['contact'])}''')
 
-legal('privacy.html','Legal · 02','Privacy Policy',f'What {APP} does with your information.','The short version',[
- 'We don’t collect personal data: no accounts, analytics, ads or tracking.',
- 'Your playlists and logins are <strong>saved on your iPhone</strong>.',
- 'Location is used <strong>only on your iPhone</strong>, to hide video while the car moves.',
-],[
- ('What the app saves on your iPhone','<p>The M3U links, Xtream server addresses, usernames and passwords you enter, your playlist names and the channel lists they load are saved in a database on your device so you can watch again. A few settings, such as the category you last picked and your answers during setup, are saved there too.</p><p>None of this is sent to us.</p>'),
- ('Connecting to your playlists','<p>To check an Xtream login, load channels or play a stream, your iPhone connects straight to the server in your playlist. That provider can see your IP address and what you request, under its own privacy policy. We have no link to, or control over, any provider.</p>'),
- ('Location','<p>With your permission, the app reads the car’s speed from your location while it is open. Above 20 km/h, video on the car screen is hidden; it comes back once the car stays below 10 km/h for 5 seconds. This happens on your iPhone, and your location is not stored or sent anywhere.</p>'),
- ('Contacting support',f'<p>Contact Support opens your email app with a message you review before sending. It includes the app version and your iOS version. We use what you send only to reply to you. Our address is <a href="mailto:{MAIL}">{MAIL}</a>.</p>'),
- ('This website','<p>These pages set no cookies and run no analytics. They are hosted on GitHub Pages, which may keep standard server logs, such as IP addresses, under GitHub’s privacy statement.</p>'),
- ('Your choices','<p>You can turn off Location in iPhone Settings → Privacy &amp; Security at any time. Video on the car screen then stays hidden, because the app can’t tell whether the car is moving. Delete a playlist in Manage your playlists, or delete the app to remove everything it saved.</p>'),
- ('Changes','<p>If this policy changes, we’ll update this page and the effective date above.</p>'),
-],'Questions about privacy or permissions? Email us and we’ll get back to you.','What Car TV Player does with your information.')
+    legal('privacy.html', T['privacy'])
+    legal('terms.html', T['terms'])
 
-legal('terms.html','Legal · 03','Terms of Use',f'Thank you for choosing {FULL}. The app plays M3U and Xtream playlists that you add. Please read these terms before using it.','The short version',[
- f'{APP} is a <strong>media player only</strong>. It doesn’t host or provide any content.',
- 'You are <strong>solely responsible</strong> for the playlists and streams you add.',
- 'Video on the car screen is for use <strong>while parked</strong>.',
-],[
- ('Acceptance of terms',f'<p>By downloading or using {FULL} (the “app”), you agree to these terms. If you do not agree, do not use the app.</p>'),
- ('What this app is','<p>The app is a media player only. It does not host, store, distribute or transmit any audio or video content. All playlists and streams come from you, through third‑party M3U links or Xtream logins. The app has no affiliation with any content provider, IPTV service or streaming platform, and accepts no responsibility for the legality, availability or accuracy of the content you access with it.</p>'),
- ('Your responsibilities','<ul class="bullet-list"><li>You are solely responsible for the playlists and stream URLs you import.</li><li>Only import content you have the legal right to access in your country or region.</li><li>Do not use the app to access, distribute or reproduce content that infringes copyright or other intellectual property rights.</li><li>Do not reverse‑engineer, copy, modify or create derivative versions of the app.</li><li>Any consequences of accessing infringing content are your sole responsibility.</li></ul>'),
- ('Driving safety','<p>The app hides video on the car screen while the car is moving and shows a reminder. Never watch video or use the app in a way that distracts you while driving. Always follow traffic laws and keep your attention on the road.</p>'),
- ('Disclaimer','<ul class="bullet-list"><li>The app does not offer, promote or associate with any third‑party content provider.</li><li>We firmly disapprove of streaming, recording or redistributing copyrighted content without the rights holder’s permission.</li><li>The app accepts no liability for any claim, loss or damage, direct or indirect, arising from third‑party content accessed through it.</li></ul>'),
- ('Copyright &amp; IP concerns',f'<p>If you are a rights holder and believe content reachable through a user’s stream infringes your copyright, contact the stream provider directly: the app does not control or host that content. For copyright notices or IP inquiries, contact <a href="mailto:{MAIL}">{MAIL}</a>. We will respond within 5 business days.</p>'),
- ('App updates and termination','<p>The app may be updated or discontinued at any time without notice. If it is discontinued, your right to use it ends and you should delete it from your device.</p>'),
- ('Changes to these terms','<p>These terms may be updated from time to time. Changes take effect when posted, and continuing to use the app afterwards means you accept them.</p>'),
-],'Questions about these terms? Email us and we’ll get back to you.','Terms of use for Car TV Player, a media player for your own playlists.')
+
+import json
+for lang in LANGS:
+    path = os.path.join(OUT, 'i18n', f'{lang}.json')
+    if os.path.exists(path):
+        build(json.load(open(path)))
 
 open(os.path.join(OUT,'README.md'),'w').write(f'''# {APP} help & legal
 
@@ -251,9 +225,19 @@ Help center, FAQ, Privacy Policy and Terms of Use for the {FULL} iOS app, hosted
 - https://dohiep990507.github.io/cartv-legal/privacy.html: Settings → Privacy policy (`privacyURL`)
 - https://dohiep990507.github.io/cartv-legal/terms.html: every Terms of Use link (`AppLinks.terms`)
 
+Translations live in a folder per language, with the same page names: `zh-Hans/`, `ja/`, `de/`
+(for example https://dohiep990507.github.io/cartv-legal/ja/terms.html). The app opens the folder of the language picked in
+the app (`AppLinks.helpPage`); English stays at the root.
+
 ## Editing
 
-The pages are generated: edit the text in `build.py`, then run `python3 build.py` and commit. Styles live in `style.css`.
+The pages are generated: the text lives in `i18n/<lang>.json` (`en`, `zh-Hans`, `ja`, `de`), the markup in `build.py`.
+Edit the JSON, then run `python3 build.py` and commit. Styles live in `style.css`.
+
+- English is the source. Change `i18n/en.json` first, then the same keys in every other language, so no page falls behind.
+- Each translation sets `prevails` ("if it differs, the English version prevails"), shown under the effective date of
+  Privacy and Terms. English leaves it `null`.
+- In-app names (buttons, screens) must match the app's String Catalog (`Localizable.xcstrings`) in that language.
 
 - Each page stands alone (no page tabs), because the app opens one page at a time in its in-app browser.
 - Design: the app's OLED system (black canvas, #141416 surfaces, #242428 borders, #FF9900 brand, Figtree). Layout follows the TV Cast help site.
