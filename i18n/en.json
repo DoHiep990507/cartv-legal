@@ -1,7 +1,7 @@
 {
  "lang": "en",
  "prevails": null,
- "tagline": "Your playlists, on your car screen",
+ "tagline": "Your playlists, on iPhone and CarPlay",
  "footer": {
   "faq": "FAQ",
   "privacy": "Privacy Policy",
@@ -17,7 +17,7 @@
   "title": "Your playlists, your content",
   "body": "We don’t provide or host any channels. Only add playlists you own or have permission to use."
  },
- "effectiveDate": "Effective date: December 9, 2026",
+ "effectiveDate": "Effective date: December 13, 2026",
  "sectionsAria": "Sections",
  "overview": "Overview",
  "summaryAria": "Summary",
@@ -26,12 +26,12 @@
   "desc": "Help, FAQ, privacy policy and terms of use for Car TV Player.",
   "eyebrow": "Support Center",
   "heading": "Help &amp; Privacy",
-  "intro": "Add your own M3U or Xtream playlist, watch it on your iPhone, and cast it to your CarPlay screen while you’re parked. Here’s how it works, and how we look after your data.",
+  "intro": "Add your own M3U or Xtream playlist, watch it on your iPhone, and listen to it in your car with CarPlay. Here’s how it works, and how we look after your data.",
   "cards": [
    {
     "meta": "Knowledge Base · 01",
     "title": "FAQ",
-    "desc": "Adding playlists, watching on CarPlay, playback problems and privacy."
+    "desc": "Adding playlists, using CarPlay, playback problems and privacy."
    },
    {
     "meta": "Legal · 02",
@@ -48,10 +48,10 @@
  },
  "faq": {
   "title": "FAQ",
-  "desc": "Answers about adding playlists, watching on CarPlay and playback in Car TV Player.",
+  "desc": "Answers about adding playlists, using CarPlay and playback in Car TV Player.",
   "eyebrow": "Knowledge Base · 01",
   "heading": "Frequently asked questions",
-  "intro": "Quick answers about adding playlists, watching on CarPlay and fixing playback.",
+  "intro": "Quick answers about adding playlists, using CarPlay and fixing playback.",
   "tocAria": "FAQ sections",
   "contact": "Tell us your iPhone model, iOS version and what you were trying to do. We can’t help with your provider’s account or channels.",
   "groups": [
@@ -62,7 +62,7 @@
      [
       "info",
       "What is Car TV Player?",
-      "<p>Car TV Player is a media player for iPhone and CarPlay. You add your own playlist (an <strong>M3U link</strong> or an <strong>Xtream</strong> login from your provider), then watch its channels on your iPhone or on your car’s CarPlay screen while you’re parked.</p>"
+      "<p>Car TV Player is a media player for iPhone and CarPlay. You add your own playlist (an <strong>M3U link</strong> or an <strong>Xtream</strong> login from your provider), then watch its channels on your iPhone or listen to them in your car with CarPlay.</p>"
      ],
      [
       "alert",
@@ -110,26 +110,21 @@
    },
    {
     "id": "carplay",
-    "title": "Watching on CarPlay",
+    "title": "Using CarPlay",
     "items": [
      [
       "car",
-      "How do I watch on my car screen?",
-      "<ol class=\"steps\"><li>Plug in your iPhone or connect to CarPlay wirelessly.</li><li>Open Car TV Player on your car’s CarPlay display.</li><li>Pick a channel on your iPhone or in the car and start watching.</li></ol>"
+      "How do I listen in my car?",
+      "<ol class=\"steps\"><li>Plug in your iPhone or connect to CarPlay wirelessly.</li><li>Open Car TV Player on your car’s CarPlay display.</li><li>Pick a channel on your iPhone or in the car. The sound plays through your car.</li></ol>"
      ],
      [
-      "pause",
-      "Why does the video stop when the car moves?",
-      "<p>For your safety, video on the car screen is only shown while you’re parked. Above 20 km/h the picture is hidden and a reminder appears. It comes back once the car stays below 10 km/h for 5 seconds.</p>"
-     ],
-     [
-      "pin",
-      "Why does the app ask for my location?",
-      "<p>Only to know the car’s speed, so it can hide video while you drive. Your location stays on your iPhone and is never stored or sent. If you turn Location off, video on the car screen stays hidden.</p>"
+      "alert",
+      "Can I watch video on the car screen?",
+      "<p>No. In the car, Car TV Player plays audio only. Video plays on your iPhone.</p>"
      ],
      [
       "phone",
-      "Can I watch on my iPhone instead?",
+      "Can I watch on my iPhone?",
       "<p>Yes. Any channel plays on your iPhone, in portrait or full screen. Please don’t watch while you’re driving.</p>"
      ]
     ]
@@ -187,7 +182,7 @@
   "bullets": [
    "We don’t collect personal data: no accounts, analytics, ads or tracking.",
    "Your playlists and logins are <strong>saved on your iPhone</strong>.",
-   "Location is used <strong>only on your iPhone</strong>, to hide video while the car moves."
+   "The app <strong>does not use your location</strong>."
   ],
   "items": [
    [
@@ -200,7 +195,7 @@
    ],
    [
     "Location",
-    "<p>With your permission, the app reads the car’s speed from your location while it is open. Above 20 km/h, video on the car screen is hidden; it comes back once the car stays below 10 km/h for 5 seconds. This happens on your iPhone, and your location is not stored or sent anywhere.</p>"
+    "<p>The app does not use your location.</p>"
    ],
    [
     "Contacting support",
@@ -211,15 +206,19 @@
     "<p>These pages set no cookies and run no analytics. They are hosted on GitHub Pages, which may keep standard server logs, such as IP addresses, under GitHub’s privacy statement.</p>"
    ],
    [
+    "Purchases",
+    "<p>CarTV Pro is bought through the App Store. Apple handles the payment, so we never receive your payment details. The app only checks with the App Store whether CarTV Pro is active on your Apple ID.</p>"
+   ],
+   [
     "Your choices",
-    "<p>You can turn off Location in iPhone Settings → Privacy &amp; Security at any time. Video on the car screen then stays hidden, because the app can’t tell whether the car is moving. Delete a playlist in Manage your playlists, or delete the app to remove everything it saved.</p>"
+    "<p>Delete a playlist in Manage your playlists, or delete the app to remove everything it saved.</p>"
    ],
    [
     "Changes",
     "<p>If this policy changes, we’ll update this page and the effective date above.</p>"
    ]
   ],
-  "contact": "Questions about privacy or permissions? Email us and we’ll get back to you."
+  "contact": "Questions about privacy? Email us and we’ll get back to you."
  },
  "terms": {
   "meta": "Legal · 03",
@@ -230,7 +229,7 @@
   "bullets": [
    "{APP} is a <strong>media player only</strong>. It doesn’t host or provide any content.",
    "You are <strong>solely responsible</strong> for the playlists and streams you add.",
-   "Video on the car screen is for use <strong>while parked</strong>."
+   "Never use the app in a way that <strong>distracts you while driving</strong>."
   ],
   "items": [
    [
@@ -246,8 +245,12 @@
     "<ul class=\"bullet-list\"><li>You are solely responsible for the playlists and stream URLs you import.</li><li>Only import content you have the legal right to access in your country or region.</li><li>Do not use the app to access, distribute or reproduce content that infringes copyright or other intellectual property rights.</li><li>Do not reverse‑engineer, copy, modify or create derivative versions of the app.</li><li>Any consequences of accessing infringing content are your sole responsibility.</li></ul>"
    ],
    [
+    "Subscriptions",
+    "<ul class=\"bullet-list\"><li>The app is free to use with up to five channels. CarTV Pro, an auto‑renewable subscription (monthly or yearly), unlocks every channel.</li><li>The yearly plan may start with a free trial. Any unused part of a free trial ends when you buy a subscription.</li><li>Payment is charged to your Apple ID when you confirm the purchase. The subscription renews automatically unless you cancel it at least 24 hours before the current period ends.</li><li>You can manage or cancel your subscription in your App Store account settings. Refunds are handled by Apple under its own policies.</li></ul>"
+   ],
+   [
     "Driving safety",
-    "<p>The app hides video on the car screen while the car is moving and shows a reminder. Never watch video or use the app in a way that distracts you while driving. Always follow traffic laws and keep your attention on the road.</p>"
+    "<p>In the car, the app plays audio through CarPlay. Set up your playlist and channel before you drive. Never use the app in a way that distracts you while driving. Always follow traffic laws and keep your attention on the road.</p>"
    ],
    [
     "Disclaimer",

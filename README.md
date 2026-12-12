@@ -30,5 +30,5 @@ Edit the JSON, then run `python3 build.py` and commit. Styles live in `style.css
 ## Content rules
 
 - Every statement must match what the app does today; check the code before adding one.
-- Privacy says the app collects no personal data (no accounts, analytics, ads or tracking; playlists, logins and location stay on the iPhone). Adding Firebase, Crashlytics, ads or in-app purchases means updating Privacy (and Terms, for subscriptions) in the same release, along with the App Store privacy label.
-- Driving numbers in the FAQ and Privacy (hide above 20 km/h, show after 5 s below 10 km/h) come from `CarPlayDrivingGate`; change them together.
+- Privacy says the app collects no personal data (no accounts, analytics, ads or tracking; playlists and logins stay on the iPhone) and does not use location. CarTV Pro is an App Store subscription: Privacy (Purchases) and Terms (Subscriptions) describe it. Adding Firebase, Crashlytics, ads or other purchases means updating Privacy and Terms in the same release, along with the App Store privacy label.
+- In the car the app is audio only (CarPlay audio entitlement): no video on the car screen, no speed gate, no location. If car video ships, add back the Location section and the driving FAQ with the numbers from `CarPlayDrivingGate`.
